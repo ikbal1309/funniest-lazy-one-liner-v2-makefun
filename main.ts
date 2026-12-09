@@ -4,3 +4,8 @@ if (LINE.length < 1 || LINE.length > 200) throw new Error("line must be 1-200 ch
 const OUT_DIR = "/output";
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(`${OUT_DIR}/entry.txt`, LINE, "utf8");
+import { readFileSync } from "node:fs";
+const written = readFileSync(`${OUT_DIR}/entry.txt`);
+if (!written.equals(Buffer.from(LINE, "utf8"))) {
+  throw new Error("entry.txt bytes differ from LINE");
+}
